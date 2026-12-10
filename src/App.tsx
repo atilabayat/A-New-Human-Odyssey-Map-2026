@@ -25,10 +25,11 @@ import { ChronologicalScrubber } from './components/ChronologicalScrubber';
 import { AcademicDossier } from './components/AcademicDossier';
 import { ExhibitionMethodologyModal } from './components/ExhibitionMethodologyModal';
 import { StudentGuideAndGlossary } from './components/StudentGuideAndGlossary';
+import { PaleoclimateTelemetryChart } from './components/PaleoclimateTelemetryChart';
 
 export default function App() {
-  // Start at 62 ka (Southern Arc & Sahul crossing — vivid exposed shelves & active corridors)
-  const [currentKa, setCurrentKa] = useState<number>(62);
+  // Start at 300 ka (Pan-African Origins — earliest chronological beginning)
+  const [currentKa, setCurrentKa] = useState<number>(300);
   const [selectedPoint, setSelectedPoint] = useState<AtlasPoint | null>(null);
   const [regionFocus, setRegionFocus] = useState<RegionFocusId>('global');
   const [showAllEpochs, setShowAllEpochs] = useState<boolean>(false);
@@ -45,6 +46,7 @@ export default function App() {
     iceSheets: true,
     modernBorders: false,
     graticule: true,
+    guideposts: true,
   });
 
   // Catalogue filtering state
@@ -134,6 +136,8 @@ export default function App() {
       if (!q) return true;
       return (
         pt.title.toLowerCase().includes(q) ||
+        pt.guidepost.toLowerCase().includes(q) ||
+        pt.modernPlace.toLowerCase().includes(q) ||
         pt.subtitle.toLowerCase().includes(q) ||
         pt.region.toLowerCase().includes(q) ||
         pt.summary.toLowerCase().includes(q) ||
@@ -326,6 +330,19 @@ export default function App() {
               >
                 Borders
               </button>
+
+              <button
+                type="button"
+                onClick={() => handleToggleLayer('guideposts')}
+                className={`rounded-sm border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  layers.guideposts
+                    ? 'border-[#1C1917]/30 bg-white text-[#1C1917]'
+                    : 'border-transparent bg-[#EFEAE0] text-[#57534E] opacity-70 hover:opacity-100'
+                }`}
+                title="Toggle familiar region names and plain-English marker guideposts"
+              >
+                Guideposts
+              </button>
             </div>
           </div>
 
@@ -417,6 +434,16 @@ export default function App() {
             playbackSpeed={playbackSpeed}
             onToggleSpeed={() => setPlaybackSpeed((s) => (s === 1 ? 2 : 1))}
           />
+
+          {/* Interactive Recharts Quaternary MIS Temperature & Sea-Level Graph */}
+          <PaleoclimateTelemetryChart
+            currentKa={currentKa}
+            onChangeKa={(ka) => {
+              setIsPlaying(false);
+              setCurrentKa(ka);
+            }}
+            climateState={climateState}
+          />
         </section>
 
         {/* Exhibition Monograph Panel: Active Epoch Synthesis */}
@@ -438,7 +465,13 @@ export default function App() {
               <h2 className="mt-2 font-serif text-3xl font-semibold text-[#1C1917] sm:text-4xl">
                 {currentEpoch.title}: {currentEpoch.headline}
               </h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#292524]">
+              <p className="mt-3 max-w-2xl border border-[#1C1917]/12 bg-[#EFEAE0]/60 px-4 py-3 text-sm leading-relaxed text-[#1C1917]">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#9A3412] mr-2">
+                  In Plain Terms ·
+                </span>
+                {currentEpoch.plainSummary}
+              </p>
+              <p className="mt-3.5 max-w-2xl text-base leading-relaxed text-[#292524]">
                 {currentEpoch.synopsis}
               </p>
             </div>
@@ -557,10 +590,10 @@ export default function App() {
                     <h3 className="mt-2 font-serif text-xl font-semibold text-[#1C1917] group-hover:text-[#9A3412] transition-colors">
                       {pt.title}
                     </h3>
-                    <p className="mt-0.5 text-xs font-medium text-[#57534E]">
-                      {pt.region} · {pt.misStage}
+                    <p className="mt-0.5 text-xs font-medium text-[#9A3412]">
+                      {pt.guidepost} <span className="text-[#57534E] font-normal">· {pt.modernPlace}</span>
                     </p>
-                    <p className="mt-2.5 text-xs leading-relaxed text-[#44403C] line-clamp-3">
+                    <p className="mt-2 text-xs leading-relaxed text-[#44403C] line-clamp-3">
                       {pt.summary}
                     </p>
                   </div>

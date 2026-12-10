@@ -19,6 +19,8 @@ export interface AtlasPoint {
   id: string;
   accessionCode: string;
   title: string;
+  guidepost: string;
+  modernPlace: string;
   subtitle: string;
   category: MarkerCategory;
   coordinates: [number, number]; // [longitude, latitude]
@@ -29,6 +31,7 @@ export interface AtlasPoint {
   datingMethod: string;
   region: string;
   siteType: string;
+  plainTakeaway: string;
   summary: string;
   academicAnalysis: string;
   assemblages: string[];
@@ -57,6 +60,7 @@ export interface EpochChapter {
   defaultKa: number;
   misLabel: string;
   headline: string;
+  plainSummary: string;
   synopsis: string;
   keyDrivers: string[];
   focalRegion: RegionFocusId;
@@ -81,4 +85,5 @@ export interface LayerVisibility {
   iceSheets: boolean;
   modernBorders: boolean;
   graticule: boolean;
+  guideposts: boolean;
 }

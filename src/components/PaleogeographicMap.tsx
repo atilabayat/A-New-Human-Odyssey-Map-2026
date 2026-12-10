@@ -42,6 +42,26 @@ const REGION_TRANSFORMS: Record<RegionFocusId, { scale: number; tx: number; ty: 
   americas: { scale: 1.7, tx: -340, ty: 40, label: 'Beringia & Americas' },
 };
 
+const GEOGRAPHIC_GUIDEPOSTS: Array<{
+  id: string;
+  label: string;
+  coordinates: [number, number];
+  kind: 'region' | 'ocean';
+}> = [
+  { id: 'geo_africa', label: 'AFRICA', coordinates: [20, 4], kind: 'region' },
+  { id: 'geo_europe', label: 'EUROPE', coordinates: [14, 50], kind: 'region' },
+  { id: 'geo_middle_east', label: 'MIDDLE EAST', coordinates: [45, 29], kind: 'region' },
+  { id: 'geo_india', label: 'INDIA', coordinates: [79, 21], kind: 'region' },
+  { id: 'geo_siberia', label: 'SIBERIA', coordinates: [102, 62], kind: 'region' },
+  { id: 'geo_east_asia', label: 'EAST ASIA', coordinates: [112, 34], kind: 'region' },
+  { id: 'geo_australia', label: 'AUSTRALIA', coordinates: [134, -25], kind: 'region' },
+  { id: 'geo_north_america', label: 'NORTH AMERICA', coordinates: [-102, 46], kind: 'region' },
+  { id: 'geo_south_america', label: 'SOUTH AMERICA', coordinates: [-60, -14], kind: 'region' },
+  { id: 'geo_indian_ocean', label: 'INDIAN OCEAN', coordinates: [78, -20], kind: 'ocean' },
+  { id: 'geo_pacific_ocean', label: 'PACIFIC OCEAN', coordinates: [-158, 6], kind: 'ocean' },
+  { id: 'geo_atlantic_ocean', label: 'ATLANTIC OCEAN', coordinates: [-10, -16], kind: 'ocean' },
+];
+
 const SAHARA_HUMID_POLYGON: Feature<Polygon> = {
   type: 'Feature',
   properties: {},
@@ -490,6 +510,30 @@ export const PaleogeographicMap: React.FC<PaleogeographicMapProps> = ({
               />
             )}
 
+            {/* Subtle Continent & Ocean Guidepost Labels for Junior Readers */}
+            {layers.guideposts &&
+              GEOGRAPHIC_GUIDEPOSTS.map((geo) => {
+                const xy = projection(geo.coordinates);
+                if (!xy) return null;
+                return (
+                  <text
+                    key={geo.id}
+                    x={xy[0]}
+                    y={xy[1]}
+                    textAnchor="middle"
+                    fill={geo.kind === 'ocean' ? '#7CB0CC' : '#3F3424'}
+                    fillOpacity={geo.kind === 'ocean' ? 0.34 : 0.42}
+                    fontSize={(geo.kind === 'ocean' ? 9 : 10) * invScale}
+                    fontFamily="Cormorant Garamond, Georgia, serif"
+                    fontWeight={600}
+                    letterSpacing="0.18em"
+                    className="pointer-events-none"
+                  >
+                    {geo.label}
+                  </text>
+                );
+              })}
+
             {/* Quaternary Ice Sheets */}
             {layers.iceSheets &&
               iceSheetPaths.map((sheet) => {
@@ -723,45 +767,70 @@ export const PaleogeographicMap: React.FC<PaleogeographicMapProps> = ({
                     </g>
                   )}
 
-                  {/* Crisp leader line + museum label */}
-                  {showLabel && (
-                    <g className="pointer-events-none">
-                      <line
-                        x1={0}
-                        y1={0}
-                        x2={offsetX}
-                        y2={offsetY}
-                        stroke="#F7F4EE"
-                        strokeOpacity={0.65}
-                        strokeWidth={0.85 * invScale}
-                      />
-                      <g transform={`translate(${offsetX}, ${offsetY})`}>
-                        <rect
-                          x={anchorRight ? -Math.max(76, point.title.length * 6.2 + 16) * invScale : 0}
-                          y={-10 * invScale}
-                          width={Math.max(76, point.title.length * 6.2 + 16) * invScale}
-                          height={18 * invScale}
-                          rx={2 * invScale}
-                          fill={isSelected ? '#1C1917' : '#122430'}
-                          fillOpacity={0.92}
-                          stroke={isSelected ? color : '#F7F4EE'}
-                          strokeOpacity={isSelected ? 0.95 : 0.25}
+                  {/* Crisp leader line + museum guidepost label */}
+                  {showLabel && (() => {
+                    const primaryText = layers.guideposts ? point.guidepost : point.title;
+                    const showSubline = isHovered || isSelected;
+                    const subText = layers.guideposts
+                      ? `${point.title} · ${point.ageDisplay}`
+                      : `${point.guidepost} · ${point.ageDisplay}`;
+                    const maxChars = showSubline
+                      ? Math.max(primaryText.length * 1.05, subText.length * 0.88)
+                      : primaryText.length * 1.05;
+                    const boxW = Math.max(88, maxChars * 6.1 + 18) * invScale;
+                    const boxH = (showSubline ? 30 : 18) * invScale;
+
+                    return (
+                      <g className="pointer-events-none">
+                        <line
+                          x1={0}
+                          y1={0}
+                          x2={offsetX}
+                          y2={offsetY}
+                          stroke="#F7F4EE"
+                          strokeOpacity={0.65}
                           strokeWidth={0.85 * invScale}
                         />
-                        <text
-                          x={anchorRight ? -7 * invScale : 7 * invScale}
-                          y={2.5 * invScale}
-                          textAnchor={anchorRight ? 'end' : 'start'}
-                          fill="#F7F4EE"
-                          fontSize={9.8 * invScale}
-                          fontWeight={isSelected ? 600 : 500}
-                          fontFamily="Plus Jakarta Sans, sans-serif"
-                        >
-                          {point.title}
-                        </text>
+                        <g transform={`translate(${offsetX}, ${offsetY})`}>
+                          <rect
+                            x={anchorRight ? -boxW : 0}
+                            y={-10 * invScale}
+                            width={boxW}
+                            height={boxH}
+                            rx={2 * invScale}
+                            fill={isSelected ? '#1C1917' : '#122430'}
+                            fillOpacity={0.93}
+                            stroke={isSelected ? color : '#F7F4EE'}
+                            strokeOpacity={isSelected ? 0.95 : 0.28}
+                            strokeWidth={0.85 * invScale}
+                          />
+                          <text
+                            x={anchorRight ? -7 * invScale : 7 * invScale}
+                            y={2.5 * invScale}
+                            textAnchor={anchorRight ? 'end' : 'start'}
+                            fill="#F7F4EE"
+                            fontSize={9.8 * invScale}
+                            fontWeight={600}
+                            fontFamily="Plus Jakarta Sans, sans-serif"
+                          >
+                            {primaryText}
+                          </text>
+                          {showSubline && (
+                            <text
+                              x={anchorRight ? -7 * invScale : 7 * invScale}
+                              y={14 * invScale}
+                              textAnchor={anchorRight ? 'end' : 'start'}
+                              fill="#D6CEBE"
+                              fontSize={8.2 * invScale}
+                              fontFamily="IBM Plex Mono, monospace"
+                            >
+                              {subText}
+                            </text>
+                          )}
+                        </g>
                       </g>
-                    </g>
-                  )}
+                    );
+                  })()}
                 </g>
               );
             })}
@@ -801,8 +870,8 @@ export const PaleogeographicMap: React.FC<PaleogeographicMapProps> = ({
         <h2 className="mt-1 font-serif text-xl font-semibold leading-snug text-white">
           {currentEpoch.title}
         </h2>
-        <p className="mt-1.5 text-xs leading-relaxed text-[#E7E2D8]/90">
-          {currentEpoch.synopsis}
+        <p className="mt-1.5 text-xs leading-relaxed text-[#E7E2D8]/92">
+          {layers.guideposts ? currentEpoch.plainSummary : currentEpoch.synopsis}
         </p>
       </div>
     </div>

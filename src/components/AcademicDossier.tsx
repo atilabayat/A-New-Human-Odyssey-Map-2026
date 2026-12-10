@@ -71,6 +71,10 @@ export const AcademicDossier: React.FC<AcademicDossierProps> = ({
             <dd className="font-mono tabular-nums text-[#1C1917] text-right">{point.misStage}</dd>
           </div>
           <div className="flex items-baseline justify-between gap-4 py-2">
+            <dt className="text-[#57534E]">Modern Geography</dt>
+            <dd className="text-[#1C1917] text-right font-medium">{point.modernPlace}</dd>
+          </div>
+          <div className="flex items-baseline justify-between gap-4 py-2">
             <dt className="text-[#57534E]">Region &amp; Context</dt>
             <dd className="text-[#1C1917] text-right">{point.region}</dd>
           </div>
@@ -97,10 +101,21 @@ export const AcademicDossier: React.FC<AcademicDossierProps> = ({
           <span>Synchronize Map to Peak Horizon ({point.peakKa} ka)</span>
         </button>
 
+        {/* Plain-Language Guidepost for Junior Readers */}
+        <div className="border border-[#1C1917]/15 bg-[#EFEAE0]/75 p-3.5">
+          <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-[#9A3412]">
+            <span>At a Glance</span>
+            <span>{point.guidepost}</span>
+          </div>
+          <p className="mt-1.5 text-sm leading-relaxed text-[#1C1917]">
+            {point.plainTakeaway}
+          </p>
+        </div>
+
         {/* Curatorial Synthesis */}
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">
-            Curatorial Synthesis
+            Academic Synthesis
           </h3>
           <p className="mt-1.5 text-sm leading-relaxed text-[#1C1917]">{point.summary}</p>
           <p className="mt-2.5 text-xs leading-relaxed text-[#44403C]">

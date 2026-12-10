@@ -6,9 +6,11 @@ export const EPOCH_CHAPTERS: EpochChapter[] = [
     number: '01',
     title: 'Pan-African Origins',
     rangeKa: [300, 130],
-    defaultKa: 230,
+    defaultKa: 300,
     misLabel: 'MIS 9 – MIS 6',
     headline: 'A continent-wide evolutionary mosaic',
+    plainSummary:
+      'Early modern humans (Homo sapiens) first appeared across different parts of Africa—from Morocco to Ethiopia and South Africa—around 300,000 years ago.',
     synopsis:
       'Rather than emerging from a single "cradle," early Homo sapiens evolved across interconnected African populations linked during humid climatic windows and isolated into refugia during MIS 6 aridification.',
     keyDrivers: [
@@ -26,6 +28,8 @@ export const EPOCH_CHAPTERS: EpochChapter[] = [
     defaultKa: 105,
     misLabel: 'MIS 5e – MIS 5a',
     headline: 'Monsoon windows across the Sahara and Arabia',
+    plainSummary:
+      'During warm rainy periods, the Sahara Desert turned green with lakes and grasslands, allowing small groups to walk out of Africa into the Middle East.',
     synopsis:
       'During the Last Interglacial (MIS 5e) and subsequent humid interstadials, intensified monsoons transformed the Sahara and Arabian interior into lake-studded savannas, enabling early dispersals into the Levant, Arabia, and Mainland Southeast Asia.',
     keyDrivers: [
@@ -43,6 +47,8 @@ export const EPOCH_CHAPTERS: EpochChapter[] = [
     defaultKa: 62,
     misLabel: 'MIS 4 – Early MIS 3',
     headline: 'Maritime crossings into Wallacea and Sahul',
+    plainSummary:
+      'The main wave of humans left Africa around 60,000 years ago, followed coastlines across southern Asia, and built watercraft to reach Australia.',
     synopsis:
       'Anchored by the ~60–50 ka primary Out-of-Africa expansion that contributes >95% of present-day non-African ancestry, coastal and overland groups traversed Sundaland and engineered planned sea crossings across Wallacea into Sahul.',
     keyDrivers: [
@@ -60,6 +66,8 @@ export const EPOCH_CHAPTERS: EpochChapter[] = [
     defaultKa: 42,
     misLabel: 'MIS 3',
     headline: 'Coexistence and gene flow across Eurasia',
+    plainSummary:
+      'Modern humans spread across Europe, Siberia, and East Asia—creating famous cave art and meeting Neanderthals and Denisovans along the way.',
     synopsis:
       'As Homo sapiens expanded through the Eurasian steppe, Central Asia, and Europe during MIS 3, groups encountered and interbred with both Neanderthals and Denisovans while pioneering symbolic art, bone needles, and Arctic hunting.',
     keyDrivers: [
@@ -77,6 +85,8 @@ export const EPOCH_CHAPTERS: EpochChapter[] = [
     defaultKa: 21,
     misLabel: 'MIS 2 (LGM)',
     headline: 'Refugia, exposed shelves, and the Beringian threshold',
+    plainSummary:
+      'At the coldest peak of the Ice Age (~21,000 years ago), low sea levels exposed a wide land bridge between Siberia and Alaska where ancestors of Native Americans lived.',
     synopsis:
       'At 21 ka, global sea level dropped roughly 122 meters as massive ice sheets locked up ocean water. Doggerland, Sundaland, Sahul, and the 1,000-km-wide Beringian steppe expanded habitable lowlands while continental interiors turned hyper-arid.',
     keyDrivers: [
@@ -94,6 +104,8 @@ export const EPOCH_CHAPTERS: EpochChapter[] = [
     defaultKa: 10,
     misLabel: 'Deglaciation – MIS 1',
     headline: 'Submerged shelves, megafaunal landscapes, and oceanic horizons',
+    plainSummary:
+      'As the Ice Age ended, melting glaciers drowned ancient land bridges while people settled North and South America and later sailed across the Pacific Islands.',
     synopsis:
       'Post-glacial warming and Meltwater Pulses submerged Beringia, Doggerland, and Sundaland while opening Pacific coastal and interior corridors throughout the Americas, followed by agriculture and Austronesian blue-water voyaging.',
     keyDrivers: [
@@ -111,6 +123,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'jebel_irhoud',
     accessionCode: 'MS-AFR-01',
     title: 'Jebel Irhoud',
+    guidepost: 'Earliest Modern Humans',
+    modernPlace: 'Western Morocco, Northwest Africa',
     subtitle: 'Earliest Homo sapiens Clade',
     category: 'site',
     coordinates: [-8.87, 31.85],
@@ -121,6 +135,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'Thermoluminescence (TL) on heated flint & U-series ESR',
     region: 'North Africa (Morocco)',
     siteType: 'Baryte mine karst cavity',
+    plainTakeaway:
+      'These 300,000-year-old fossils are the oldest known remains of our species, showing that early Homo sapiens lived across North Africa—not just East Africa.',
     summary:
       'Fossils from at least five individuals display modern facial morphology alongside an archaic, elongated neurocranium, anchoring the pan-African emergence of Homo sapiens.',
     academicAnalysis:
@@ -141,6 +157,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'omo_kibish',
     accessionCode: 'MS-AFR-02',
     title: 'Omo Kibish (Omo I)',
+    guidepost: 'East Africa Origins',
+    modernPlace: 'Southern Ethiopia, East Africa',
     subtitle: 'East African Modern Cranial Vault',
     category: 'site',
     coordinates: [35.95, 5.4],
@@ -151,6 +169,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: '40Ar/39Ar dating of overlying Shala volcanic tuff',
     region: 'East Africa (Lower Omo Valley, Ethiopia)',
     siteType: 'Fluvio-deltaic Member I sediments',
+    plainTakeaway:
+      'Buried beneath ancient volcanic ash in Ethiopia, this skull shows the rounded head shape and chin typical of modern humans today.',
     summary:
       'Omo I represents one of the earliest fossils exhibiting a fully rounded, globular modern human cranial vault and projecting chin.',
     academicAnalysis:
@@ -171,6 +191,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'herto',
     accessionCode: 'MS-AFR-03',
     title: 'Herto (Bouri)',
+    guidepost: 'East Africa Ritual Burials',
+    modernPlace: 'Afar Region, Eastern Ethiopia',
     subtitle: 'Homo sapiens idaltu',
     category: 'site',
     coordinates: [40.55, 10.25],
@@ -181,6 +203,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: '40Ar/39Ar volcanic tuff bracketing',
     region: 'Afar Rift, Ethiopia',
     siteType: 'Lacustrine & fluvial margin',
+    plainTakeaway:
+      'Skulls found near an ancient Ethiopian lake were carefully handled and polished after death, showing early signs of human ritual care.',
     summary:
       'Three well-preserved crania bridging earlier archaic forms and fully modern anatomy, showing deliberate post-mortem defleshing and polishing.',
     academicAnalysis:
@@ -201,6 +225,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'pinnacle_point',
     accessionCode: 'MS-AFR-04',
     title: 'Pinnacle Point (PP13B)',
+    guidepost: 'South Africa Coast',
+    modernPlace: 'Mossel Bay, Southern Coast of South Africa',
     subtitle: 'Coastal Foraging & Pyrotechnology',
     category: 'site',
     coordinates: [22.09, -34.21],
@@ -211,6 +237,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'Optically Stimulated Luminescence (OSL) & U-Th speleothems',
     region: 'Southern Cape Coast, South Africa',
     siteType: 'Sea-cliff quartzite cave',
+    plainTakeaway:
+      'When inland Africa dried out during an Ice Age, people survived on this rocky coast by harvesting mussels, heating stone in fires, and painting with red ochre.',
     summary:
       'Earliest systematic exploitation of intertidal marine shellfish (~164 ka) alongside red ochre pigments and intentional heat treatment of silcrete rock.',
     academicAnalysis:
@@ -231,6 +259,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'blombos_cave',
     accessionCode: 'MS-AFR-05',
     title: 'Blombos Cave',
+    guidepost: 'Early Shell Jewelry & Symbols',
+    modernPlace: 'Western Cape Coast, South Africa',
     subtitle: 'Early Symbolic & Abstract Culture',
     category: 'site',
     coordinates: [21.22, -34.41],
@@ -241,6 +271,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'OSL, TL on burnt lithics & ESR',
     region: 'Western Cape, South Africa',
     siteType: 'Limestone coastal shelter',
+    plainTakeaway:
+      'People here strung seashell necklaces, mixed red paint in abalone shells, and drew cross-hatched patterns—proof of symbolic art in Africa long before Europe.',
     summary:
       'Cross-hatched engraved ochre pieces (~77 ka), perforated marine shell beads (~75 ka), and a 100 ka ochre-processing toolkit in abalone shells.',
     academicAnalysis:
@@ -261,6 +293,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'apidima',
     accessionCode: 'MS-EUR-01',
     title: 'Apidima Cave',
+    guidepost: 'Early Mediterranean Visitors',
+    modernPlace: 'Southern Peloponnese, Greece',
     subtitle: 'Early Out-of-Africa Excursion',
     category: 'site',
     coordinates: [22.33, 36.68],
@@ -271,6 +305,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'Uranium-series (U-series) radiometric dating on bone & breccia',
     region: 'Mani Peninsula, Southern Greece',
     siteType: 'Karstic sea-cliff cave',
+    plainTakeaway:
+      'A 210,000-year-old skull fragment shows an early scout group of modern humans reached Greece long before the main migration, though they did not stay.',
     summary:
       'A posterior cranium (Apidima 1) displaying modern rounded morphology dated to ~210 ka—over 150,000 years earlier than sustained European settlement.',
     academicAnalysis:
@@ -291,6 +327,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'misliya',
     accessionCode: 'MS-LEV-01',
     title: 'Misliya Cave',
+    guidepost: 'First Steps Out of Africa',
+    modernPlace: 'Mount Carmel, Northern Israel',
     subtitle: 'Earliest Levantine H. sapiens',
     category: 'site',
     coordinates: [34.97, 32.74],
@@ -301,6 +339,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'U-series, combined ESR-U-series & TL',
     region: 'Mount Carmel, Israel',
     siteType: 'Collapsed limestone cave terrace',
+    plainTakeaway:
+      'An upper jawbone from this cave near the Mediterranean coast shows modern humans walked out of Africa into the Middle East nearly 185,000 years ago.',
     summary:
       'Left maxilla with dentition associated with Early Middle Paleolithic Levallois blades, marking an unexpectedly early dispersal into the Levant.',
     academicAnalysis:
@@ -321,6 +361,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'skhul_qafzeh',
     accessionCode: 'MS-LEV-02',
     title: 'Skhul & Qafzeh Caves',
+    guidepost: 'Middle East Cave Burials',
+    modernPlace: 'Galilee & Mount Carmel, Israel',
     subtitle: 'MIS 5 Levantine Burials',
     category: 'site',
     coordinates: [35.29, 32.68],
@@ -331,6 +373,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'TL on burnt flint & ESR on ungulate teeth',
     region: 'Galilee & Mount Carmel, Levant',
     siteType: 'Karstic cave burials',
+    plainTakeaway:
+      'Over 25 early humans were buried in these caves alongside red ochre, seashells, and deer antlers during a warm, wet climate window.',
     summary:
       'Over 25 early modern human individuals, including intentional burials with deer antlers, wild boar jaws, and ochre-stained sea shells.',
     academicAnalysis:
@@ -351,6 +395,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'al_wusta',
     accessionCode: 'MS-ARA-01',
     title: 'Al Wusta (Nefud Desert)',
+    guidepost: 'Green Arabia Lakes',
+    modernPlace: 'Northern Saudi Arabia',
     subtitle: 'Green Arabia Savanna Lake',
     category: 'site',
     coordinates: [41.15, 27.6],
@@ -361,6 +407,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'U-series on human phalanx & OSL of lake sediments',
     region: 'Nefud Desert, Saudi Arabia',
     siteType: 'Paleolake shoreline deposit',
+    plainTakeaway:
+      'A human finger bone found next to hippo fossils proves the Saudi Arabian desert was once a lush grassland with freshwater lakes 85,000 years ago.',
     summary:
       'A directly dated Homo sapiens finger bone beside hippopotamus and African savanna fauna in what is today hyper-arid desert.',
     academicAnalysis:
@@ -381,6 +429,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'tam_pa_ling',
     accessionCode: 'MS-SEA-01',
     title: 'Tam Pà Ling Cave',
+    guidepost: 'Early Southeast Asians',
+    modernPlace: 'Northern Laos, Mainland Southeast Asia',
     subtitle: 'Early Mainland Southeast Asia',
     category: 'site',
     coordinates: [103.41, 20.21],
@@ -391,6 +441,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'Luminescence (pIR-IRSL), U-series & combined US-ESR',
     region: 'Annamite Mountains, Northern Laos',
     siteType: 'Highland karst cave',
+    plainTakeaway:
+      'Fossils in this mountain cave show that modern humans had already reached the forests of mainland Southeast Asia roughly 70,000 years ago.',
     summary:
       'Frontal, mandibular, and tibial fossils extending Homo sapiens arrival in inland Southeast Asia back to ~68–86 ka.',
     academicAnalysis:
@@ -411,6 +463,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'niah_cave',
     accessionCode: 'MS-SEA-02',
     title: 'Niah Cave (West Mouth)',
+    guidepost: 'Early Southern Asians',
+    modernPlace: 'Sarawak, Island of Borneo (Malaysia)',
     subtitle: 'Sundaland Rainforest Foragers',
     category: 'site',
     coordinates: [113.78, 3.81],
@@ -421,6 +475,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'AMS 14C charcoal & U-series on the "Deep Skull"',
     region: 'Sarawak, Borneo (Sundaland)',
     siteType: 'Colossal limestone cavern',
+    plainTakeaway:
+      'Early people living in Borneo’s tropical rainforest learned how to hunt wild pigs and safely prepare wild yams over 40,000 years ago.',
     summary:
       'The "Deep Skull" and occupation horizons show sophisticated tropical rainforest foraging, toxic tuber detoxification, and arboreal primate hunting.',
     academicAnalysis:
@@ -441,6 +497,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'madjedbebe',
     accessionCode: 'MS-SAH-01',
     title: 'Madjedbebe',
+    guidepost: 'First Australians',
+    modernPlace: 'Northern Territory, Australia',
     subtitle: 'First Settlement of Sahul',
     category: 'site',
     coordinates: [132.92, -12.49],
@@ -451,6 +509,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'Single-grain OSL on quartz sand grains',
     region: 'Mirarr Country, Arnhem Land, Australia',
     siteType: 'Sandstone rock shelter',
+    plainTakeaway:
+      'The oldest known human site in Australia—reached by crossing open ocean on rafts or boats around 65,000 years ago, with the world’s earliest ground-edge stone axes.',
     summary:
       'Dense lowest occupation horizon featuring the world’s oldest edge-ground stone hatchets, seed-grinding stones, and abundant reflective mica-rich ochre.',
     academicAnalysis:
@@ -471,6 +531,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'lake_mungo',
     accessionCode: 'MS-SAH-02',
     title: 'Lake Mungo (Willandra)',
+    guidepost: 'Inland Australians',
+    modernPlace: 'Western New South Wales, Australia',
     subtitle: 'Early Cremation & Red Ochre Burial',
     category: 'site',
     coordinates: [143.05, -33.74],
@@ -481,6 +543,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'OSL on lunette dune sands & U-series',
     region: 'New South Wales, Australia',
     siteType: 'Paleolake lunette dunes',
+    plainTakeaway:
+      'Ancient burials along an ancient Australian lakebed preserve the oldest known cremation in the world (Mungo Lady) and ceremonial red ochre burials.',
     summary:
       'Mungo Lady (earliest documented cremation globally) and Mungo Man (buried with hands clasped and powdered red ochre) reveal deep ritual life in arid interior Sahul.',
     academicAnalysis:
@@ -501,6 +565,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'ust_ishim',
     accessionCode: 'MS-EUR-02',
     title: 'Ust’-Ishim',
+    guidepost: 'Early Siberians',
+    modernPlace: 'Western Siberia, Russia',
     subtitle: '45,000-Year-Old Eurasian Genome',
     category: 'site',
     coordinates: [71.17, 57.72],
@@ -511,6 +577,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'Direct AMS radiocarbon (14C) on femur collagen',
     region: 'Irtysh River, Western Siberia',
     siteType: 'Alluvial riverbank find',
+    plainTakeaway:
+      'DNA from a 45,000-year-old leg bone found by a Siberian river helped scientists date exactly when modern humans and Neanderthals had children together.',
     summary:
       'A single human femur yielded the oldest high-coverage modern human genome, pinpointing the timing of Neanderthal admixture.',
     academicAnalysis:
@@ -531,6 +599,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'bacho_kiro',
     accessionCode: 'MS-EUR-03',
     title: 'Bacho Kiro Cave',
+    guidepost: 'Modern Europeans',
+    modernPlace: 'Central Bulgaria, Southeastern Europe',
     subtitle: 'Initial Upper Paleolithic Pioneers',
     category: 'site',
     coordinates: [25.43, 42.95],
@@ -541,6 +611,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'ZooMS proteomic screening & ultrafiltered AMS 14C',
     region: 'Stara Planina Mountains, Bulgaria',
     siteType: 'Limestone karst cave',
+    plainTakeaway:
+      'One of the earliest homes of modern humans in Europe—they wore cave bear tooth necklaces and had Neanderthal relatives just a few generations back.',
     summary:
       'Earliest securely dated Upper Paleolithic Homo sapiens in Europe, bearing cave bear tooth pendants and recent Neanderthal ancestors.',
     academicAnalysis:
@@ -561,6 +633,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'chauvet',
     accessionCode: 'MS-EUR-04',
     title: 'Chauvet-Pont d’Arc',
+    guidepost: 'Earliest Art',
+    modernPlace: 'Ardèche Region, Southern France',
     subtitle: 'Aurignacian Parietal Masterworks',
     category: 'site',
     coordinates: [4.42, 44.39],
@@ -571,6 +645,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'Radiocarbon on charcoal pigments & U-series stalagmite coatings',
     region: 'Ardèche Gorge, Southern France',
     siteType: 'Deep limestone sanctuary cave',
+    plainTakeaway:
+      'Painted 36,000 years ago with charcoal and red clay, these cave walls hold breathtaking scenes of running lions, mammoths, and woolly rhinos.',
     summary:
       'Dynamic charcoal drawings of cave lions, woolly rhinoceroses, mammoths, and bears demonstrate sophisticated perspective, shading, and motion.',
     academicAnalysis:
@@ -591,6 +667,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'tianyuan',
     accessionCode: 'MS-EAS-01',
     title: 'Tianyuan Cave',
+    guidepost: 'Early East Asians',
+    modernPlace: 'Near Beijing, Northern China',
     subtitle: 'Early East Asian Lineage',
     category: 'site',
     coordinates: [115.87, 39.66],
@@ -601,6 +679,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'Direct AMS radiocarbon dating on human bone',
     region: 'Zhoukoudian, Northern China',
     siteType: 'Karstic mountain cave',
+    plainTakeaway:
+      'DNA from a 40,000-year-old person near Beijing shows that early East Asian populations were already genetically distinct from European populations.',
     summary:
       'The oldest sequenced nuclear genome from East Asia confirms that East Asian and European lineages had already diverged by 40 ka.',
     academicAnalysis:
@@ -621,6 +701,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'yana_rhs',
     accessionCode: 'MS-ARC-01',
     title: 'Yana RHS (Arctic Siberia)',
+    guidepost: 'Arctic Ancestors',
+    modernPlace: 'Far Northern Siberia, Russia (Arctic Circle)',
     subtitle: 'High-Latitude Pleistocene Hunters',
     category: 'site',
     coordinates: [135.42, 70.72],
@@ -631,6 +713,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'AMS 14C on woolly rhinoceros & mammoth ivory artifacts',
     region: 'Yana River, Sakha Republic (71°N)',
     siteType: 'Permafrost alluvial terrace',
+    plainTakeaway:
+      'Hunters lived year-round above the Arctic Circle 31,600 years ago—sewing warm tailored clothes with ivory needles and hunting mammoths.',
     summary:
       'Earliest evidence of sustained human habitation above the Arctic Circle, featuring ivory foreshafts, tailored sewing needles, and stone beads.',
     academicAnalysis:
@@ -651,6 +735,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'white_sands',
     accessionCode: 'MS-AME-01',
     title: 'White Sands (Lake Otero)',
+    guidepost: 'Ice Age Americans',
+    modernPlace: 'Southern New Mexico, United States',
     subtitle: 'LGM Human Footprints in North America',
     category: 'site',
     coordinates: [-106.34, 32.78],
@@ -661,6 +747,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'AMS 14C on Ruppia seeds, pine pollen & OSL quartz',
     region: 'Tularosa Basin, New Mexico, USA',
     siteType: 'Playa paleolake shoreline',
+    plainTakeaway:
+      'Fossilized footprints of teenagers and children walking past Ice Age mammoths show people were already in North America ~22,000 years ago.',
     summary:
       'Dozens of human trackways—primarily teenagers and children—impressed beside Columbian mammoth and giant ground sloth tracks during the Last Glacial Maximum.',
     academicAnalysis:
@@ -681,6 +769,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'monte_verde',
     accessionCode: 'MS-AME-02',
     title: 'Monte Verde II',
+    guidepost: 'Early South Americans',
+    modernPlace: 'Southern Chile, South America',
     subtitle: 'Pre-Clovis Settlement of South America',
     category: 'site',
     coordinates: [-73.2, -41.5],
@@ -691,6 +781,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'AMS 14C on preserved wood, cordage & seaweed',
     region: 'Los Lagos, Southern Chile',
     siteType: 'Peat-bog preserved riverside camp',
+    plainTakeaway:
+      'Preserved wooden huts, knotted rope, and ocean seaweed show that people had traveled all the way to southern Chile by 14,500 years ago.',
     summary:
       'Waterlogged anaerobic peat preserved timber tent foundations, knotted rush cordage, medicinal plants, and nine species of marine seaweed.',
     academicAnalysis:
@@ -711,6 +803,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'gobekli_tepe',
     accessionCode: 'MS-HOL-01',
     title: 'Göbekli Tepe',
+    guidepost: 'Earliest Stone Temples',
+    modernPlace: 'Southeastern Turkey, Middle East',
     subtitle: 'Pre-Pottery Neolithic Sanctuaries',
     category: 'site',
     coordinates: [38.92, 37.22],
@@ -721,6 +815,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'AMS 14C on lime-plaster charcoal & bone',
     region: 'Upper Mesopotamia (Southeastern Anatolia)',
     siteType: 'Limestone hilltop monumental enclosures',
+    plainTakeaway:
+      'Hunter-gatherers carved massive 16-ton stone pillars with animal reliefs right at the dawn of farming—more than 6,000 years before Stonehenge.',
     summary:
       'Monumental T-shaped limestone megaliths carved with foxes, cranes, snakes, and wild boars erected by mobile hunter-gatherers on the cusp of agriculture.',
     academicAnalysis:
@@ -741,6 +837,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'lapita_tonga',
     accessionCode: 'MS-HOL-02',
     title: 'Lapita & Remote Oceania',
+    guidepost: 'Polynesian Ocean Voyagers',
+    modernPlace: 'Tonga & Pacific Islands',
     subtitle: 'Blue-Water Polynesian Voyaging',
     category: 'site',
     coordinates: [-175.2, -21.14],
@@ -751,6 +849,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'U-Th coral abraders & high-precision 14C on short-lived twigs',
     region: 'Tonga & Remote Oceania',
     siteType: 'Coastal coral-sand settlement',
+    plainTakeaway:
+      'Master navigators sailed double-hulled canoes using the stars and ocean swells to settle the distant islands of the Pacific Ocean.',
     summary:
       'Equipped with double-hulled outrigger canoes and star-compass navigation, Lapita and Polynesian voyagers crossed thousands of kilometers of open Pacific.',
     academicAnalysis:
@@ -773,6 +873,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'encounter_levant_neanderthal',
     accessionCode: 'MS-ENC-01',
     title: 'Near East Neanderthal Admixture',
+    guidepost: 'Neanderthal Encounter',
+    modernPlace: 'Iraq, Iran & Eastern Mediterranean',
     subtitle: 'Primary Non-African Gene Flow',
     category: 'encounter',
     coordinates: [43.5, 35.8],
@@ -783,6 +885,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'Linkage disequilibrium & Neanderthal tract length clock',
     region: 'Levant & Zagros Arc',
     siteType: 'Paleogenomic admixture zone',
+    plainTakeaway:
+      'When modern humans left Africa, they met and interbred with Neanderthals in the Middle East—leaving about 2% Neanderthal DNA in most people outside Africa today.',
     summary:
       'Interbreeding between expanding Homo sapiens and local Neanderthals introduced ~1.8–2.4% Neanderthal DNA into the ancestors of all present-day non-Africans.',
     academicAnalysis:
@@ -803,6 +907,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'encounter_oase_europe',
     accessionCode: 'MS-ENC-02',
     title: 'Peștera cu Oase Encounter',
+    guidepost: 'Neanderthal Encounter (Europe)',
+    modernPlace: 'Southwestern Romania, Eastern Europe',
     subtitle: 'Recent European Admixture',
     category: 'encounter',
     coordinates: [21.82, 45.01],
@@ -813,6 +919,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'Direct AMS 14C & chromosomal segment length',
     region: 'Southwestern Carpathians, Romania',
     siteType: 'Karstic cave deposit',
+    plainTakeaway:
+      'A jawbone found in Romania belonged to a man with a Neanderthal great-great-great-grandparent, proving the two human groups met inside Europe too.',
     summary:
       'Oase 1 possessed 6–9% Neanderthal DNA—including whole chromosome-arm blocks—proving he had a Neanderthal ancestor just four to six generations prior.',
     academicAnalysis:
@@ -833,6 +941,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'encounter_denisova',
     accessionCode: 'MS-ENC-03',
     title: 'Denisova Cave',
+    guidepost: 'Denisovan Encounter',
+    modernPlace: 'Altai Mountains, Southern Siberia',
     subtitle: 'Denisovans & First-Generation Hybrid',
     category: 'encounter',
     coordinates: [84.68, 51.4],
@@ -843,6 +953,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'Optical dating, U-series & mtDNA molecular clock',
     region: 'Altai Mountains, Siberia',
     siteType: 'Multi-strata karst cave',
+    plainTakeaway:
+      'DNA from a tiny finger bone revealed a previously unknown cousin species—the Denisovans—plus a girl ("Denny") whose mother was Neanderthal and father was Denisovan.',
     summary:
       'Type site of the Denisovans—identified purely from a pinky bone genome—and "Denny" (Denisova 11), a first-generation daughter of a Neanderthal mother and Denisovan father.',
     academicAnalysis:
@@ -863,6 +975,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'encounter_east_asia_denisovan',
     accessionCode: 'MS-ENC-04',
     title: 'Eastern Denisovan Pulse II',
+    guidepost: 'Asian Denisovan Encounter',
+    modernPlace: 'East Asia & Southeast Asian Islands',
     subtitle: 'Distinct Southern & East Asian Intrusions',
     category: 'encounter',
     coordinates: [119.5, 23.5],
@@ -873,6 +987,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'Haplotype divergence & Sprime demographic inference',
     region: 'East & Island Southeast Asia',
     siteType: 'Genomic introgression signature',
+    plainTakeaway:
+      'Modern people in Papua New Guinea, Australia, and East Asia carry DNA from a second branch of Denisovans encountered as humans moved east.',
     summary:
       'Genome scans of modern East Asians and Australo-Melanesians reveal at least two genetically distinct Denisovan populations encountered in eastern Eurasia and Wallacea.',
     academicAnalysis:
@@ -893,6 +1009,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'encounter_african_ghost',
     accessionCode: 'MS-ENC-05',
     title: 'Sub-Saharan Archaic "Ghost" Lineage',
+    guidepost: 'Ancient African Encounter',
+    modernPlace: 'West & Central Africa',
     subtitle: 'Deeply Diverged African Admixture',
     category: 'encounter',
     coordinates: [8.5, 7.2],
@@ -903,6 +1021,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'Statistical site-frequency & ArchIE archaic ancestry inference',
     region: 'West & Central Africa',
     siteType: 'Paleogenetic inference',
+    plainTakeaway:
+      'Genetic studies show early humans inside Africa also mixed with an older, now-extinct African hominin group whose fossils haven’t yet been matched.',
     summary:
       'West African genomes preserve 2–19% DNA from an unsampled "ghost" archaic hominin lineage that diverged prior to the Neanderthal–modern human split.',
     academicAnalysis:
@@ -925,6 +1045,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'climate_mis6_drought',
     accessionCode: 'MS-CLM-01',
     title: 'MIS 6 Megadroughts & Refugia',
+    guidepost: 'Catastrophic Drought',
+    modernPlace: 'Central & Eastern Africa',
     subtitle: 'Glacial Aridification of Africa',
     category: 'climate',
     coordinates: [28.0, -3.5],
@@ -935,6 +1057,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'Lake Malawi & Tanganyika drill cores + sea-level δ18O',
     region: 'Tropical & Southern Africa',
     siteType: 'Continental paleoclimate regime',
+    plainTakeaway:
+      'Severe Ice Age droughts dried up giant African lakes, forcing small human groups to survive in scattered coastal and highland pockets.',
     summary:
       'Severe glacial cooling lowered Lake Malawi by >500 m, fragmenting human habitats into coastal capes, highlands, and river valleys—driving evolutionary divergence.',
     academicAnalysis:
@@ -955,6 +1079,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'climate_green_sahara',
     accessionCode: 'MS-CLM-02',
     title: 'Green Sahara Humid Windows',
+    guidepost: 'Green Sahara Land Corridors',
+    modernPlace: 'Sahara Desert, North Africa',
     subtitle: 'MIS 5 Savanna & Paleolake Corridors',
     category: 'climate',
     coordinates: [13.5, 24.0],
@@ -965,6 +1091,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'U-series speleothems, Mediterranean sapropels & OSL shorelines',
     region: 'Sahara & Arabian Desert',
     siteType: 'Orbital monsoon corridor',
+    plainTakeaway:
+      'Shifting monsoons temporarily turned the Sahara Desert into grassy savannas with huge lakes, creating natural highways for people to travel north.',
     summary:
       'Orbital precession cycles shifted the West African and Indian monsoons northward, filling mega-lakes (Mega-Fezzan, Mega-Chad) and opening routes out of Africa.',
     academicAnalysis:
@@ -985,6 +1113,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'climate_toba',
     accessionCode: 'MS-CLM-03',
     title: 'Younger Toba Super-Eruption',
+    guidepost: 'Toba Super-Volcano',
+    modernPlace: 'Island of Sumatra, Indonesia',
     subtitle: 'Volcanic Ash Across the Indian Ocean',
     category: 'climate',
     coordinates: [98.83, 2.68],
@@ -995,6 +1125,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: '40Ar/39Ar sanidine crystals & cryptotephra shard chemistry',
     region: 'Lake Toba, Sumatra (ash spread to Africa)',
     siteType: 'Caldera-forming VEI 8 super-eruption',
+    plainTakeaway:
+      'The biggest volcanic eruption of the last 2 million years sent ash across the Indian Ocean, yet human communities in India and South Africa adapted and survived.',
     summary:
       'Earth’s largest Quaternary eruption ejected ~2,800 km³ of magma, blanketing South Asia in ash—yet archaeological sites in India and South Africa show unbroken continuity.',
     academicAnalysis:
@@ -1015,6 +1147,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'climate_sahul_sunda',
     accessionCode: 'MS-CLM-04',
     title: 'Sundaland & Sahul Shelf Exposure',
+    guidepost: 'Sahul Land Bridge',
+    modernPlace: 'Indonesia, New Guinea & Northern Australia',
     subtitle: 'Submerged Pleistocene Lowlands',
     category: 'climate',
     coordinates: [120.5, -6.8],
@@ -1025,6 +1159,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'Coral-reef sea-level reconstructions & marine seismic bathymetry',
     region: 'Sundaland, Wallacea & Sahul',
     siteType: 'Exposed continental shelf paleogeography',
+    plainTakeaway:
+      'Lower Ice Age oceans turned Indonesia’s shallow seas into dry plains and joined Australia and New Guinea into one continent called Sahul.',
     summary:
       'Glacial sea-level drops exposed nearly 2 million km² of Sundaland and fused Australia–New Guinea into Sahul, narrowing maritime crossings across Wallacea.',
     academicAnalysis:
@@ -1045,6 +1181,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'climate_beringia',
     accessionCode: 'MS-CLM-05',
     title: 'Beringian Steppe Bridge',
+    guidepost: 'Beringia Land Bridge',
+    modernPlace: 'Between Far East Russia & Alaska',
     subtitle: 'Glacial Gateway & Standstill Refugium',
     category: 'climate',
     coordinates: [-166.5, 62.5],
@@ -1055,6 +1193,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'Marine sediment cores & terrestrial permafrost paleoecology',
     region: 'Bering Strait (Chukotka–Alaska)',
     siteType: 'Submerged continental bridge',
+    plainTakeaway:
+      'During the Ice Age, falling sea levels uncovered a vast, grass-covered land bridge connecting Asia and North America across today’s Bering Strait.',
     summary:
       'A 1,000-km-wide shrub-tundra and mammoth-steppe plain connected Siberia to Alaska when sea levels fell below -45 m, isolating Ancestral Native Americans during the LGM.',
     academicAnalysis:
@@ -1075,6 +1215,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     id: 'climate_younger_dryas',
     accessionCode: 'MS-CLM-06',
     title: 'Younger Dryas & Holocene Flood',
+    guidepost: 'Melting Ice & Rising Seas',
+    modernPlace: 'North Atlantic & Global Coastlines',
     subtitle: 'Abrupt Cooling & Shelf Submergence',
     category: 'climate',
     coordinates: [-18.0, 57.0],
@@ -1085,6 +1227,8 @@ export const ATLAS_POINTS: AtlasPoint[] = [
     datingMethod: 'NGRIP ice cores, marine varves & submerged peat 14C',
     region: 'North Atlantic & Global Littorals',
     siteType: 'Abrupt climate reversal & sea-level transgression',
+    plainTakeaway:
+      'After one last 1,200-year cold snap, rapid global warming melted the great ice sheets and flooded low-lying lands like Britain’s North Sea plain and Beringia.',
     summary:
       'Weakening Atlantic overturning circulation plunged the Northern Hemisphere back into glacial cold (12.9–11.7 ka), followed by rapid warming that flooded Doggerland and Beringia.',
     academicAnalysis:
