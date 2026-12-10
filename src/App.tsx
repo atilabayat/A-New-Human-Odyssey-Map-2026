@@ -21,7 +21,10 @@ import {
   RegionFocusId,
 } from './types/atlas';
 import { PaleogeographicMap } from './components/PaleogeographicMap';
-import { ChronologicalScrubber } from './components/ChronologicalScrubber';
+import {
+  ChronologicalScrubber,
+  TourDurationSec,
+} from './components/ChronologicalScrubber';
 import { AcademicDossier } from './components/AcademicDossier';
 import { ExhibitionMethodologyModal } from './components/ExhibitionMethodologyModal';
 import { StudentGuideAndGlossary } from './components/StudentGuideAndGlossary';
@@ -34,7 +37,7 @@ export default function App() {
   const [regionFocus, setRegionFocus] = useState<RegionFocusId>('global');
   const [showAllEpochs, setShowAllEpochs] = useState<boolean>(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
-  const [playbackSpeed, setPlaybackSpeed] = useState<1 | 2>(1);
+  const [tourDurationSec, setTourDurationSec] = useState<TourDurationSec>(120);
   const [isMethodologyOpen, setIsMethodologyOpen] = useState<boolean>(false);
 
   const [layers, setLayers] = useState<LayerVisibility>({
@@ -62,21 +65,32 @@ export default function App() {
     return found ?? EPOCH_CHAPTERS[EPOCH_CHAPTERS.length - 1];
   }, [currentKa]);
 
-  // Auto-advance chronological tour from 300 ka -> 0 ka
+  // Smoothly advance chronological tour from 300 ka -> 0 ka over the selected 1–3 min duration
   useEffect(() => {
     if (!isPlaying) return;
-    const stepKa = playbackSpeed === 2 ? 1.2 : 0.6;
-    const interval = window.setInterval(() => {
-      setCurrentKa((prev) => {
-        if (prev <= 0.5) {
-          setIsPlaying(false);
-          return 0;
-        }
-        return Number(Math.max(0, prev - stepKa).toFixed(1));
-      });
-    }, 90);
-    return () => window.clearInterval(interval);
-  }, [isPlaying, playbackSpeed]);
+    let lastTime = performance.now();
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const dtSec = (now - lastTime) / 1000;
+      if (dtSec >= 0.05) {
+        lastTime = now;
+        const rateKaPerSec = 300 / tourDurationSec;
+        setCurrentKa((prev) => {
+          const next = prev - rateKaPerSec * Math.min(0.25, dtSec);
+          if (next <= 0.05) {
+            setIsPlaying(false);
+            return 0;
+          }
+          return Number(next.toFixed(2));
+        });
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [isPlaying, tourDurationSec]);
 
   // Keyboard navigation for kiosk / desktop accessibility
   useEffect(() => {
@@ -431,8 +445,8 @@ export default function App() {
             onSelectEpoch={handleSelectEpoch}
             isPlaying={isPlaying}
             onTogglePlay={handleTogglePlay}
-            playbackSpeed={playbackSpeed}
-            onToggleSpeed={() => setPlaybackSpeed((s) => (s === 1 ? 2 : 1))}
+            tourDurationSec={tourDurationSec}
+            onChangeTourDuration={setTourDurationSec}
           />
 
           {/* Interactive Recharts Quaternary MIS Temperature & Sea-Level Graph */}

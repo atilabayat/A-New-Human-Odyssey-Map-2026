@@ -3,6 +3,16 @@ import { Play, Pause, SkipBack, SkipForward } from 'lucide-react';
 import { CLIMATE_CURVE_POINTS } from '../data/paleoclimate';
 import { ClimateState, EpochChapter } from '../types/atlas';
 
+export type TourDurationSec = 60 | 90 | 120 | 150 | 180;
+
+const DURATION_OPTIONS: Array<{ seconds: TourDurationSec; label: string }> = [
+  { seconds: 60, label: '1m' },
+  { seconds: 90, label: '1.5m' },
+  { seconds: 120, label: '2m' },
+  { seconds: 150, label: '2.5m' },
+  { seconds: 180, label: '3m' },
+];
+
 interface ChronologicalScrubberProps {
   currentKa: number;
   onChangeKa: (ka: number) => void;
@@ -12,11 +22,18 @@ interface ChronologicalScrubberProps {
   onSelectEpoch: (epoch: EpochChapter) => void;
   isPlaying: boolean;
   onTogglePlay: () => void;
-  playbackSpeed: 1 | 2;
-  onToggleSpeed: () => void;
+  tourDurationSec: TourDurationSec;
+  onChangeTourDuration: (seconds: TourDurationSec) => void;
 }
 
 const TICKS = [300, 250, 200, 150, 125, 100, 75, 50, 25, 0];
+
+function formatDurationClock(totalSec: number): string {
+  const clamped = Math.max(0, Math.round(totalSec));
+  const mins = Math.floor(clamped / 60);
+  const secs = clamped % 60;
+  return `${mins}:${secs.toString().padStart(2, '0')}`;
+}
 
 export const ChronologicalScrubber: React.FC<ChronologicalScrubberProps> = ({
   currentKa,
@@ -27,8 +44,8 @@ export const ChronologicalScrubber: React.FC<ChronologicalScrubberProps> = ({
   onSelectEpoch,
   isPlaying,
   onTogglePlay,
-  playbackSpeed,
-  onToggleSpeed,
+  tourDurationSec,
+  onChangeTourDuration,
 }) => {
   // Slider runs 0..300 left-to-right (0 = 300 ka, 300 = 0 ka Present)
   const sliderVal = Math.max(0, Math.min(300, 300 - currentKa));
@@ -105,14 +122,37 @@ export const ChronologicalScrubber: React.FC<ChronologicalScrubberProps> = ({
             <SkipForward className="h-4 w-4" />
           </button>
 
-          <button
-            type="button"
-            onClick={onToggleSpeed}
-            className="h-9 rounded-sm border border-[#1C1917]/20 bg-[#F7F4EE] px-2.5 font-mono text-xs font-medium tabular-nums text-[#1C1917] hover:bg-white transition-colors whitespace-nowrap shrink-0"
-            title="Cycle playback speed"
+          <div
+            className="flex items-center rounded-sm border border-[#1C1917]/20 bg-[#F7F4EE] p-0.5"
+            role="group"
+            aria-label="Presentation duration"
           >
-            {playbackSpeed}×
-          </button>
+            <span className="hidden sm:inline px-2 text-[11px] font-medium text-[#57534E] whitespace-nowrap">
+              Tour pace
+            </span>
+            {DURATION_OPTIONS.map((opt) => {
+              const active = tourDurationSec === opt.seconds;
+              return (
+                <button
+                  key={opt.seconds}
+                  type="button"
+                  onClick={() => onChangeTourDuration(opt.seconds)}
+                  className={`rounded-xs px-2 py-1 font-mono text-xs tabular-nums transition-colors whitespace-nowrap shrink-0 ${
+                    active
+                      ? 'bg-[#1C1917] font-semibold text-[#F7F4EE]'
+                      : 'text-[#57534E] hover:text-[#1C1917]'
+                  }`}
+                  title={`Full 300 ka journey in ${opt.label}`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <span className="font-mono text-[11px] tabular-nums text-[#57534E] whitespace-nowrap">
+            {formatDurationClock((currentKa / 300) * tourDurationSec)} left
+          </span>
         </div>
 
         {/* Quantitative Paleoclimate & Horizon Strip */}
@@ -217,7 +257,7 @@ export const ChronologicalScrubber: React.FC<ChronologicalScrubberProps> = ({
             type="range"
             min={0}
             max={300}
-            step={0.5}
+            step={0.1}
             value={sliderVal}
             onChange={(e) => onChangeKa(Number((300 - parseFloat(e.target.value)).toFixed(1)))}
             aria-label="Scrub time horizon from 300,000 years ago to present"
