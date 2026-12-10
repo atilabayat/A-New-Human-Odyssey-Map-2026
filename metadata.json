@@ -1,0 +1,6 @@
+{
+  "name": "The Human Odyssey — Paleogeographic & Archaeological Exhibition Atlas",
+  "description": "An interactive museum-grade cartographic and paleoanthropological atlas tracing Homo sapiens dispersal, Quaternary sea-level dynamics, glaciation, and archaic hominin encounters from 300,000 years ago to the present.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
