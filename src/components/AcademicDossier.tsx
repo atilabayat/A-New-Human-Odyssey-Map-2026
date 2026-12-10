@@ -160,6 +160,15 @@ export const AcademicDossier: React.FC<AcademicDossierProps> = ({
             Method note: {point.citation.referenceNote}
           </p>
         </div>
+
+        <div className="pt-1 pb-2 text-right">
+          <a
+            href="#guide"
+            className="text-xs font-medium text-[#1E3A8A] hover:underline underline-offset-4"
+          >
+            Unfamiliar terms? Open Legend &amp; Glossary →
+          </a>
+        </div>
       </div>
     </aside>
   );

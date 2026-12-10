@@ -24,6 +24,7 @@ import { PaleogeographicMap } from './components/PaleogeographicMap';
 import { ChronologicalScrubber } from './components/ChronologicalScrubber';
 import { AcademicDossier } from './components/AcademicDossier';
 import { ExhibitionMethodologyModal } from './components/ExhibitionMethodologyModal';
+import { StudentGuideAndGlossary } from './components/StudentGuideAndGlossary';
 
 export default function App() {
   // Start at 62 ka (Southern Arc & Sahul crossing — vivid exposed shelves & active corridors)
@@ -176,6 +177,12 @@ export default function App() {
               className="hover:text-[#1C1917] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Catalogue
+            </a>
+            <a
+              href="#guide"
+              className="hover:text-[#1C1917] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+            >
+              User Guide
             </a>
             <button
               type="button"
@@ -578,6 +585,9 @@ export default function App() {
             </div>
           )}
         </section>
+
+        {/* Student User Guide, Visual Legend & Vocabulary Glossary */}
+        <StudentGuideAndGlossary />
       </main>
 
       {/* Quiet Institutional Footer */}
